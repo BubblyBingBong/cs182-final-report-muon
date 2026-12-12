@@ -1,10 +1,13 @@
 """Regenerate the final models selected for the checkpoint release from the published runs."""
+import argparse
+import json
 from functools import partial
 from pathlib import Path
 
 import torch
 
 import core
+from experiments import SELECTION_SEED
 from experiments.checkpoint_inventory import selected_runs
 from experiments.matched_moments import CorrectedSnowflake
 from experiments.paper_runs import EPOCHS
@@ -45,9 +48,21 @@ def train_final(method, cfg, seed, reference, data):
     print(f"{path}: validation {checkpoint['val_loss']:.8f}, published {reference:.8f}", flush=True)
 
 
+def main_sweep_runs():
+    sweeps = json.loads(Path("results/sweeps/mnist.json").read_text())
+    for method, group in sweeps.items():
+        for trial in group["sweep"]:
+            yield method, trial["cfg"], SELECTION_SEED, trial["val_loss"]
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full-sweep", action="store_true",
+                        help="Regenerate final weights for every seed-0 main-sweep configuration.")
+    args = parser.parse_args()
+    runs = main_sweep_runs() if args.full_sweep else selected_runs()
     data = core.load("mnist")
-    for method, cfg, seed, reference in selected_runs():
+    for method, cfg, seed, reference in runs:
         if not checkpoint_path(method, cfg, seed).exists():
             train_final(method, cfg, seed, reference, data)
 

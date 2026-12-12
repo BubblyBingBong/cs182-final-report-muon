@@ -1,4 +1,5 @@
 """Fetch the published final MNIST weights from the project's GitHub release."""
+import argparse
 import csv
 import hashlib
 import shutil
@@ -20,24 +21,11 @@ def digest(path):
     return checksum.hexdigest()
 
 
-def main():
-    with MANIFEST.open(newline="") as source:
-        entries = list(csv.DictReader(source))
-    needed = []
-    for row in entries:
-        path = Path(row["path"])
-        if not path.exists():
-            needed.append((path, row["sha256"]))
-        elif digest(path) != row["sha256"]:
-            raise SystemExit(f"{path} differs from the release. Move it aside to fetch the published copy.")
-    if not needed:
-        print(f"Verified all {len(entries)} checkpoint files.")
-        return
-
-    print(f"Downloading {URL}", flush=True)
+def install_archive(url, needed):
+    print(f"Downloading {url}", flush=True)
     with TemporaryDirectory(dir=MANIFEST.parent) as directory:
         archive = Path(directory) / "weights.zip"
-        with urlopen(URL, timeout=120) as response, archive.open("wb") as stream:
+        with urlopen(url, timeout=120) as response, archive.open("wb") as stream:
             shutil.copyfileobj(response, stream)
         with ZipFile(archive) as bundle:
             for path, expected_hash in needed:
@@ -48,7 +36,29 @@ def main():
                     raise ValueError(f"Checksum mismatch for {path}")
                 path.parent.mkdir(parents=True, exist_ok=True)
                 staged.replace(path)
-    print(f"Installed {len(needed)} checkpoint files in results/checkpoints/.")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--full-sweep", action="store_true",
+                        help="Download the final weights for all seed-0 main-sweep configurations.")
+    args = parser.parse_args()
+    manifest = MANIFEST.with_name("main_sweep_checkpoint_manifest.csv") if args.full_sweep else MANIFEST
+    archives = {}
+    with manifest.open(newline="") as source:
+        entries = list(csv.DictReader(source))
+    for row in entries:
+        path = Path(row["path"])
+        if path.exists():
+            if digest(path) != row["sha256"]:
+                raise SystemExit(f"{path} differs from the release. Move it aside to fetch the published copy.")
+            continue
+        url = (f"{RELEASE}/mnist-main-sweep-v1/mnist-main-sweep-{row['method']}.zip"
+               if args.full_sweep else URL)
+        archives.setdefault(url, []).append((path, row["sha256"]))
+    for url, needed in archives.items():
+        install_archive(url, needed)
+    print(f"Verified all {len(entries)} checkpoint files in results/checkpoints/.")
 
 
 if __name__ == "__main__":

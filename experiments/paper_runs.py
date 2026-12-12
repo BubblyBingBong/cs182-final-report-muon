@@ -25,7 +25,7 @@ GRIDS = {
 
 
 def save(path, rows):
-    """Atomically publish completed JSON results, including per-run checkpoints."""
+    """Write a completed run or summary as JSON via an atomic rename."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile("w", dir=path.parent, delete=False) as file:

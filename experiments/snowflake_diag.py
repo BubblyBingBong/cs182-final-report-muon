@@ -1,48 +1,54 @@
-"""Accuracy of Snowflake's running second-moment estimate (MNIST, selected configuration, evaluation seeds). Every 50 steps,
-and at the last step, the estimate M_t of each layer is compared with the exact M over the full training set under
-the current weights (relative Frobenius error), as quoted in the appendix of the report.
-Usage: python -m experiments.snowflake_diag   ->  results/diagnosis/snowflake_diag/mnist.json
-"""
-import json, os
+"""Measure error in Snowflake's input-moment estimate against the full training set."""
+import json
+
 import torch
+
 from core import load, train
 from experiments import FINAL_SEEDS
-
-ds = "mnist"
-cfg = json.load(open(f"results/sweeps/{ds}.json"))["snowflake"]["best"]
-data = load(ds)
-(Xtr, _), _, _ = data
+from experiments.paper_runs import EPOCHS, RESULTS, save
 
 
 @torch.no_grad()
-def exact_second_moments(model, X, chunk=2500):
-    acc = None
-    for i in range(0, len(X), chunk):
-        model(X[i:i + chunk])
-        part = [((u := z / z.norm(dim=1, keepdim=True).clamp_min(1e-12)).T @ u).double() for z in model.inputs]
-        acc = part if acc is None else [a + b for a, b in zip(acc, part)]
-    return [a / len(X) for a in acc]
+def exact_second_moments(model, inputs, chunk=2500):
+    totals = None
+    for start in range(0, len(inputs), chunk):
+        model(inputs[start:start + chunk])
+        batch_moments = []
+        for layer_inputs in model.inputs:
+            directions = layer_inputs / layer_inputs.norm(dim=1, keepdim=True).clamp_min(1e-12)
+            batch_moments.append((directions.T @ directions).double())
+        if totals is None:
+            totals = batch_moments
+        else:
+            for total, batch_moment in zip(totals, batch_moments):
+                total.add_(batch_moment)
+    return [total / len(inputs) for total in totals]
 
 
-def run(seed):
-    log = dict(seed=seed, step=[], relerr=[[], [], []])
+def run(seed, cfg, data):
+    measurements = dict(seed=seed, step=[], relerr=[[], [], []])
 
     @torch.no_grad()
-    def callback(step, total, model, opt):
-        if step % 50 != 0 and step != total:
+    def record(step, total, model, optimizer):
+        if step % 50 and step != total:
             return
-        moments = exact_second_moments(model, Xtr)
-        log["step"].append(step)
-        for layer, p in enumerate(opt.param_groups[0]["params"]):
-            estimate = opt.state[p]["M"].double()
-            target = moments[layer]
-            log["relerr"][layer].append(((estimate - target).norm() / target.norm()).item())
+        exact = exact_second_moments(model, data[0][0])
+        measurements["step"].append(step)
+        for layer, weight in enumerate(optimizer.param_groups[0]["params"]):
+            estimate = optimizer.state[weight]["M"].double()
+            error = (estimate - exact[layer]).norm() / exact[layer].norm()
+            measurements["relerr"][layer].append(error.item())
 
-    train("snowflake", cfg, data, 5, seed=seed, callback=callback)
-    return log
+    train("snowflake", cfg, data, EPOCHS, seed=seed, callback=record)
+    return measurements
 
 
-runs = [run(seed) for seed in FINAL_SEEDS]
-os.makedirs("results/diagnosis/snowflake_diag", exist_ok=True)
-with open(f"results/diagnosis/snowflake_diag/{ds}.json", "w") as file:
-    json.dump(dict(cfg=cfg, runs=runs), file, indent=1, allow_nan=False)
+def main():
+    cfg = json.loads((RESULTS / "sweeps/mnist.json").read_text())["snowflake"]["best"]
+    data = load("mnist")
+    runs = [run(seed, cfg, data) for seed in FINAL_SEEDS]
+    save(RESULTS / "diagnosis/snowflake_diag/mnist.json", dict(cfg=cfg, runs=runs))
+
+
+if __name__ == "__main__":
+    main()

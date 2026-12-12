@@ -1,0 +1,180 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage[paperwidth=7in,paperheight=2in,margin=0.08in]{geometry}
+\usepackage{times,tikz}
+\usetikzlibrary{arrows.meta}
+\pagestyle{empty}
+\begin{document}
+\centering
+% Figure 2. The coordinates are the point sets used in the paper.
+\def\rawpts{\fill[black] (0.161,-0.116) circle (1pt);
+  \fill[black] (-0.379,-0.195) circle (1pt);
+  \fill[black] (-1.509,-0.588) circle (1pt);
+  \fill[black] (0.075,-0.080) circle (1pt);
+  \fill[black] (-0.367,-0.327) circle (1pt);
+  \fill[black] (-0.855,-0.411) circle (1pt);
+  \fill[black] (0.288,0.027) circle (1pt);
+  \fill[black] (0.639,0.159) circle (1pt);
+  \fill[black] (0.399,0.603) circle (1pt);
+  \fill[black] (0.267,-0.061) circle (1pt);
+  \fill[black] (0.002,0.164) circle (1pt);
+  \fill[black] (1.325,0.373) circle (1pt);
+  \fill[black] (0.072,0.327) circle (1pt);
+  \fill[black] (-0.709,-0.331) circle (1pt);
+  \fill[black] (0.778,0.442) circle (1pt);
+  \fill[black] (0.231,0.281) circle (1pt);
+  \fill[black] (-1.101,-0.881) circle (1pt);
+  \fill[black] (0.372,0.339) circle (1pt);
+  \fill[black] (-0.585,-0.525) circle (1pt);
+  \fill[black] (0.006,-0.014) circle (1pt);
+  \fill[black] (1.195,0.635) circle (1pt);
+  \fill[black] (0.413,0.477) circle (1pt);
+  \fill[black] (-0.376,-0.408) circle (1pt);
+  \fill[black] (0.564,0.369) circle (1pt);
+  \fill[black] (-0.348,-0.355) circle (1pt);
+  \fill[black] (0.617,0.360) circle (1pt);
+  \fill[black] (-1.163,-0.381) circle (1pt);
+  \fill[black] (-0.506,0.055) circle (1pt);
+  \fill[black] (0.795,0.622) circle (1pt);
+  \fill[black] (0.086,-0.154) circle (1pt);
+  \fill[black] (0.850,-0.068) circle (1pt);
+  \fill[black] (-0.004,-0.317) circle (1pt);
+  \fill[black] (1.005,0.338) circle (1pt);
+  \fill[black] (-0.691,-0.755) circle (1pt);
+  \fill[black] (1.395,0.705) circle (1pt);
+  \fill[black] (0.822,0.625) circle (1pt);
+  \fill[black] (0.093,-0.161) circle (1pt);
+  \fill[black] (-0.773,-0.506) circle (1pt);
+  \fill[black] (0.625,-0.226) circle (1pt);
+  \fill[black] (-0.508,-0.271) circle (1pt);
+  \fill[black] (0.303,0.278) circle (1pt);
+  \fill[black] (-1.325,-0.976) circle (1pt);
+  \fill[black] (0.296,0.468) circle (1pt);
+  \fill[black] (0.597,0.270) circle (1pt);
+  \fill[black] (-0.156,0.035) circle (1pt);
+  \fill[black] (0.027,0.256) circle (1pt);
+  \fill[black] (-0.538,-0.144) circle (1pt);
+  \fill[black] (0.054,0.182) circle (1pt);
+  \fill[black] (1.446,0.948) circle (1pt);
+  \fill[black] (-1.550,-0.634) circle (1pt);
+  \fill[black] (-0.306,0.056) circle (1pt);
+  \fill[black] (0.446,-0.240) circle (1pt);
+  \fill[black] (-0.901,-0.551) circle (1pt);
+  \fill[black] (0.189,0.258) circle (1pt);
+  \fill[black] (1.423,0.429) circle (1pt);
+  \fill[black] (0.590,0.249) circle (1pt);
+  \fill[black] (1.448,0.721) circle (1pt);
+  \fill[black] (0.718,-0.079) circle (1pt);
+  \fill[black] (-0.339,-0.362) circle (1pt);
+  \fill[black] (1.244,0.625) circle (1pt);
+  \fill[black] (-0.331,-0.250) circle (1pt);
+  \fill[black] (0.175,-0.151) circle (1pt);
+  \fill[black] (-0.550,-0.044) circle (1pt);
+  \fill[black] (-0.688,-0.589) circle (1pt);
+  \fill[black] (-0.830,-0.127) circle (1pt);
+  \fill[black] (0.614,0.213) circle (1pt);
+  \fill[black] (0.268,0.127) circle (1pt);
+  \fill[black] (-0.277,-0.555) circle (1pt);
+  \fill[black] (-0.302,-0.070) circle (1pt);
+  \fill[black] (-0.680,-0.377) circle (1pt);}
+\def\whitepts{\fill[black] (0.355,-0.483) circle (1pt);
+  \fill[black] (-0.385,-0.183) circle (1pt);
+  \fill[black] (-1.717,-0.197) circle (1pt);
+  \fill[black] (0.192,-0.300) circle (1pt);
+  \fill[black] (-0.239,-0.568) circle (1pt);
+  \fill[black] (-0.897,-0.332) circle (1pt);
+  \fill[black] (0.410,-0.203) circle (1pt);
+  \fill[black] (0.814,-0.170) circle (1pt);
+  \fill[black] (0.021,1.314) circle (1pt);
+  \fill[black] (0.463,-0.429) circle (1pt);
+  \fill[black] (-0.155,0.459) circle (1pt);
+  \fill[black] (1.645,-0.229) circle (1pt);
+  \fill[black] (-0.207,0.852) circle (1pt);
+  \fill[black] (-0.753,-0.248) circle (1pt);
+  \fill[black] (0.750,0.493) circle (1pt);
+  \fill[black] (0.078,0.570) circle (1pt);
+  \fill[black] (-0.816,-1.418) circle (1pt);
+  \fill[black] (0.235,0.595) circle (1pt);
+  \fill[black] (-0.378,-0.915) circle (1pt);
+  \fill[black] (0.022,-0.045) circle (1pt);
+  \fill[black] (1.195,0.635) circle (1pt);
+  \fill[black] (0.165,0.945) circle (1pt);
+  \fill[black] (-0.175,-0.787) circle (1pt);
+  \fill[black] (0.496,0.495) circle (1pt);
+  \fill[black] (-0.183,-0.665) circle (1pt);
+  \fill[black] (0.587,0.418) circle (1pt);
+  \fill[black] (-1.393,0.052) circle (1pt);
+  \fill[black] (-0.819,0.644) circle (1pt);
+  \fill[black] (0.603,0.983) circle (1pt);
+  \fill[black] (0.279,-0.518) circle (1pt);
+  \fill[black] (1.352,-1.013) circle (1pt);
+  \fill[black] (0.301,-0.891) circle (1pt);
+  \fill[black] (1.195,-0.018) circle (1pt);
+  \fill[black] (-0.316,-1.460) circle (1pt);
+  \fill[black] (1.430,0.640) circle (1pt);
+  \fill[black] (0.641,0.967) circle (1pt);
+  \fill[black] (0.297,-0.543) circle (1pt);
+  \fill[black] (-0.680,-0.680) circle (1pt);
+  \fill[black] (1.165,-1.241) circle (1pt);
+  \fill[black] (-0.507,-0.273) circle (1pt);
+  \fill[black] (0.191,0.489) circle (1pt);
+  \fill[black] (-1.062,-1.471) circle (1pt);
+  \fill[black] (-0.004,1.032) circle (1pt);
+  \fill[black] (0.643,0.183) circle (1pt);
+  \fill[black] (-0.270,0.249) circle (1pt);
+  \fill[black] (-0.207,0.695) circle (1pt);
+  \fill[black] (-0.675,0.114) circle (1pt);
+  \fill[black] (-0.094,0.462) circle (1pt);
+  \fill[black] (1.274,1.272) circle (1pt);
+  \fill[black] (-1.734,-0.289) circle (1pt);
+  \fill[black] (-0.517,0.453) circle (1pt);
+  \fill[black] (0.907,-1.107) circle (1pt);
+  \fill[black] (-0.832,-0.681) circle (1pt);
+  \fill[black] (0.037,0.545) circle (1pt);
+  \fill[black] (1.741,-0.168) circle (1pt);
+  \fill[black] (0.652,0.132) circle (1pt);
+  \fill[black] (1.496,0.631) circle (1pt);
+  \fill[black] (1.163,-0.916) circle (1pt);
+  \fill[black] (-0.163,-0.692) circle (1pt);
+  \fill[black] (1.279,0.559) circle (1pt);
+  \fill[black] (-0.259,-0.385) circle (1pt);
+  \fill[black] (0.412,-0.596) circle (1pt);
+  \fill[black] (-0.791,0.409) circle (1pt);
+  \fill[black] (-0.472,-0.995) circle (1pt);
+  \fill[black] (-1.135,0.446) circle (1pt);
+  \fill[black] (0.723,0.008) circle (1pt);
+  \fill[black] (0.283,0.099) circle (1pt);
+  \fill[black] (0.118,-1.297) circle (1pt);
+  \fill[black] (-0.389,0.095) circle (1pt);
+  \fill[black] (-0.666,-0.405) circle (1pt);}
+\begin{tikzpicture}[scale=0.8]
+  \begin{scope}
+    \draw[black!20,line width=0.4pt] (-2.6,0) -- (2.6,0); \draw[black!20,line width=0.4pt] (0,-1.6) -- (0,1.6);
+    \rawpts
+    \draw[line width=1pt,rotate=28] (0,0) ellipse (2.0 and 0.6);
+    \node at (0,-2.5) {anisotropic};
+  \end{scope}
+  \draw[-{Stealth[length=6pt,width=5pt]},line width=0.8pt] (3.0,0) -- node[above=3pt] {$\bar M^{-1/2}$} (5.6,0);
+  \begin{scope}[xshift=8.4cm]
+    \draw[black!20,line width=0.4pt] (-2.4,0) -- (2.4,0); \draw[black!20,line width=0.4pt] (0,-2.2) -- (0,2.2);
+    \whitepts
+    \draw[line width=1pt] (0,0) circle (2.0);
+    \node at (0,-2.5) {isotropic};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% Figure 3. Intuition for the two constraints.
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=4pt,width=3.5pt]}]
+\newcommand{\sfball}[1]{%
+  \draw[->,gray] (-2.25,0) -- (2.35,0) node[right] {\small$v_1$};
+  \draw[->,gray] (0,-1.6) -- (0,1.7) node[above] {\small$v_2$};
+  \draw[line width=0.7pt,dash pattern=on 1pt off 2pt] (0,0) circle (1);
+  #1}
+\begin{scope}\sfball{\draw[thick] (0,0) ellipse (1.9 and 1.3);}\end{scope}
+\draw[->,thick] (3.0,0) -- node[above,font=\small] {Muon} (4.4,0);
+\begin{scope}[xshift=6.9cm]\sfball{\draw[thick] (0,0) circle (1);}\end{scope}
+\begin{scope}[xshift=12.6cm]\sfball{\draw[thick] (0,0) ellipse (1.9 and 1.3);}\end{scope}
+\draw[->,thick] (15.6,0) -- (17.0,0);
+\begin{scope}[xshift=19.5cm]\sfball{\draw[thick] (0,0) ellipse (1.3 and 1);}\end{scope}
+\end{tikzpicture}
+\end{document}

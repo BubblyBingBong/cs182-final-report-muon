@@ -27,7 +27,7 @@ def evaluate_all(device):
                if not checkpoint_path(m, c, s).is_file()]
     if missing:
         raise SystemExit(f"Missing {len(missing)} checkpoints, including {missing[0]}. "
-                         "Extract the published weights into results/checkpoints/.")
+                         "Run python3 -m analysis.download_checkpoints from the repository root.")
     data = load_evaluation_data(device)
     model = core.MLP(data[0][0].shape[1]).to(device).eval()
     scores, spectra, verification = {}, [], []
