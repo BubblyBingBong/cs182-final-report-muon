@@ -8,13 +8,30 @@ Reproduce the five-epoch MNIST comparison of AdamW, Muon, Newton–Muon, Snowbal
 | `./reproduce.sh --train` | Retrains from scratch on CUDA, including hyperparameter selection, the three-seed evaluations and the exact-moment experiments. |
 | `./reproduce.sh` | Redraws the figures and prints the tables from the published measurements. Works offline after setup. |
 
-## Set up
+## Clone with or without trained weights
 
-Run these commands in Bash. All experiment commands below assume the repository root is the current directory and the virtual environment is active.
+**Without weights** (code, measurements and plots only):
 
 ```bash
 git clone https://github.com/BubblyBingBong/cs182-final-report-muon.git
 cd cs182-final-report-muon
+```
+
+**With weights** (also downloads and verifies the 244 MiB checkpoint archive):
+
+```bash
+git clone https://github.com/BubblyBingBong/cs182-final-report-muon.git
+cd cs182-final-report-muon
+python3 -m analysis.download_checkpoints
+```
+
+If you already cloned the repository, run just `python3 -m analysis.download_checkpoints` from its root to add the weights. The downloader uses only the Python standard library.
+
+## Set up
+
+From the cloned repository, create and activate a virtual environment.
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -34,7 +51,7 @@ The reproduction environment used Python 3.14.5, PyTorch 2.15.0+cu132, torchvisi
 ./reproduce.sh --checkpoints
 ```
 
-This downloads the 244 MiB archive, installs the weights into `results/checkpoints/`, checks each file's SHA-256, and downloads MNIST into `data/` on the first run. The command recomputes final losses, test accuracies and Muon's layer-input spectra from the weights. For learning curves and moment-estimation errors during training it uses the step-by-step measurements tracked in Git. The generated PDFs are in `results/from_checkpoints/figures/`, the numerical tables in `results/from_checkpoints/tables.txt`, and the per-model comparisons in `results/from_checkpoints/verification.json`. [Download the checkpoint release](https://github.com/BubblyBingBong/cs182-final-report-muon/releases/tag/mnist-checkpoints-v1)
+This uses the weights in `results/checkpoints/`, downloading them if needed, and checks each file's SHA-256. On the first run it also downloads MNIST into `data/`. The command recomputes final losses, test accuracies and Muon's layer-input spectra from the weights. For learning curves and moment-estimation errors during training it uses the step-by-step measurements tracked in Git. The generated PDFs are in `results/from_checkpoints/figures/`, the numerical tables in `results/from_checkpoints/tables.txt`, and the per-model comparisons in `results/from_checkpoints/verification.json`. [Download the checkpoint release](https://github.com/BubblyBingBong/cs182-final-report-muon/releases/tag/mnist-checkpoints-v1)
 
 The release contains 102 final models, each saved after update 2,145. We regenerated these weights with the original configurations and seeds. All 102 final validation losses matched the archived GPU measurements exactly. The inventory below counts a model once when multiple figures or tables use it. The manifest lists each file, seed, optimizer settings, validation loss and checksum. [Checkpoint manifest](results/checkpoint_manifest.csv)
 
