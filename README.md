@@ -53,13 +53,14 @@ The reproduction environment used Python 3.14.5, PyTorch 2.15.0+cu132, torchvisi
 
 This uses the weights in `results/checkpoints/`, downloading them if needed, and checks each file's SHA-256. On the first run it also downloads MNIST into `data/`. The command recomputes final losses, test accuracies and Muon's layer-input spectra from the weights. For learning curves and moment-estimation errors during training it uses the step-by-step measurements tracked in Git. The generated PDFs are in `results/from_checkpoints/figures/`, the numerical tables in `results/from_checkpoints/tables.txt`, and the per-model comparisons in `results/from_checkpoints/verification.json`. [Download the checkpoint release](https://github.com/BubblyBingBong/cs182-final-report-muon/releases/tag/mnist-checkpoints-v1)
 
-The release contains 102 final models, each saved after update 2,145. We regenerated these weights with the original configurations and seeds. All 102 final validation losses matched the archived GPU measurements exactly. The inventory below counts a model once when multiple figures or tables use it. The manifest lists each file, seed, optimizer settings, validation loss and checksum. [Checkpoint manifest](results/checkpoint_manifest.csv)
+The release contains one final checkpoint per training run (102 total), each saved after update 2,145. We regenerated these weights with the original configurations and seeds. All 102 final validation losses matched the archived GPU measurements exactly. The inventory below counts a checkpoint once when multiple figures or tables use it. The manifest lists each file, seed, optimizer settings, validation loss and checksum. [Checkpoint manifest](results/checkpoint_manifest.csv)
 
-| Runs covered | Unique final models |
+| Training runs | Final checkpoints |
 |---|---:|
-| Five selected optimizers × three evaluation seeds, including the Muon models for Figure 1 | 15 |
-| Additional damping settings for Newton–Muon, Snowball and Snowflake × three evaluation seeds | 45 |
-| Additional matched and separately tuned Snowflake moment controls × three evaluation seeds | 12 |
+| Main comparison (Figure 4) — one winning configuration for each of five optimizers × seeds 1, 2, 3. Figure 1 reuses the Muon runs. | 15 |
+| Damping curves (Figures 5 and 7) — Newton–Muon, Snowball and Snowflake each tested six damping values. One value per optimizer already appears in Figure 4. The other five use the best seed-0 learning rate and weight decay at each damping × three evaluation seeds. | 45 |
+| Snowflake with hyperparameters held fixed — bias-corrected and exact training-set moments, both at the main Snowflake settings (lr 0.01, wd 0.3, damping 50) × three evaluation seeds. The ordinary estimate reuses Figure 4. | 6 |
+| Snowflake with each variant tuned separately — exact training-set moments (lr 0.01, wd 0.3, damping 20) and a fixed isotropic moment (lr 0.005, wd 0.1) × three evaluation seeds. The estimated-moment and Muon entries reuse Figure 4. | 6 |
 | Seed-0 winners for the main comparison, damping table and Figure 6 | 30 |
 
 To inspect a single downloaded model, run the following from the repository root.
