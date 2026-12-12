@@ -33,7 +33,7 @@ This runs on CPU, reads the tracked JSON measurements in `results/`, prints the 
 | Figure | PDF |
 |---|---|
 | 1 · Muon input spectra | `input_spectrum.pdf` |
-| 4 · Training and validation at each optimizer's selected settings | `loss_curves.pdf` |
+| 4 · Training and validation curves and median final validation loss at each optimizer's selected settings | `loss_curves.pdf` |
 | 5 · Snowball and Snowflake validation by damping | `mnist_damping_curves.pdf` |
 | 6 · Snowflake estimated vs. exact moments at matched sweep settings | `snowflake_diagnosis.pdf` |
 | 7 · Appendix training curves by damping | `mnist_damping_training.pdf` |
