@@ -37,8 +37,13 @@ def main():
         best = {}
         for row in sweeps[method]["sweep"]:
             gamma = row["cfg"]["gamma"]
-            best[gamma] = min(best.get(gamma, float("inf")), row["val_loss"])
-        print(method, "  ".join(f"γ={g:g}: {best[g]:.6f}" for g in sorted(best)))
+            if gamma not in best or row["val_loss"] < best[gamma]["val_loss"]:
+                best[gamma] = row
+        # Select on the original sweep; optionally report the reloaded winner's endpoint.
+        print(method, "  ".join(
+            f"γ={g:g}: {row.get('checkpoint_val_loss', row['val_loss']):.6f}"
+            for g, row in sorted(best.items())
+        ))
 
     print("\nSeparately tuned oracle controls")
     oracle = read("diagnosis/snowflake_oracle/mnist.json")

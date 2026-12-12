@@ -59,7 +59,7 @@ for ax, title in ((train_ax, "Training loss vs. step"), (val_ax, "Validation los
     ax.yaxis.set_minor_formatter(NullFormatter())
     ax.grid(color=GRID, lw=0.6, which="major")
 final_ax.set_title("Final validation loss", loc="left", fontsize=8.5, color=INK)
-final_ax.set_ylim(bottom=0)
+final_ax.set_ylim(bottom=0.04)
 final_ax.set_axisbelow(True)
 final_ax.grid(axis="y", color=GRID, lw=0.6)
 final_ax.set_xticks(range(len(STYLE)), [label.removesuffix(" (ours)") for _, label, *_ in STYLE],

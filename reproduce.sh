@@ -3,8 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 usage() {
-    echo "Usage: ./reproduce.sh [--train]"
+    echo "Usage: ./reproduce.sh [--checkpoints | --train]"
     echo "  (no arguments)  Render all five empirical figure PDFs and print the results from saved measurements."
+    echo "  --checkpoints   Download final weights, re-evaluate on MNIST and render the report using the saved histories."
     echo "  --train         Run all MNIST experiments on CUDA, then render the figures and print the results."
 }
 if (( $# > 1 )); then
@@ -13,6 +14,11 @@ if (( $# > 1 )); then
 fi
 
 case "${1:-}" in
+    --checkpoints)
+        python -m analysis.download_checkpoints
+        python -m analysis.from_checkpoints
+        exit 0
+        ;;
     --train)
         python -c 'import torch; import sys; sys.exit(0 if torch.cuda.is_available() else "Training requires CUDA. Check the PyTorch installation and GPU visibility.")'
         python -m experiments.paper_runs
@@ -26,8 +32,4 @@ case "${1:-}" in
     *) usage >&2; exit 2 ;;
 esac
 
-python -m plots.input_spectrum
-python -m plots.loss_curves
-python -m plots.damping
-python -m plots.snowflake_diagnosis
-python -m analysis.tables
+python -m analysis.render

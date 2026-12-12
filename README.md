@@ -1,6 +1,12 @@
 # Input-Aware Muon Optimizers
 
-Code and saved measurements for the five-epoch MNIST comparison of AdamW, Muon, Newton–Muon, Snowball and Snowflake. To reproduce the paper's tables and empirical figures from the published measurements, run `./reproduce.sh`. To train the models and generate those measurements yourself, run `./reproduce.sh --train`.
+Reproduce the five-epoch MNIST comparison of AdamW, Muon, Newton–Muon, Snowball and Snowflake. After setup, choose a command.
+
+| Command | What it does |
+|---|---|
+| `./reproduce.sh --checkpoints` | Downloads the trained weights, re-evaluates the models on MNIST, and produces the tables and figures. Runs on CPU. |
+| `./reproduce.sh --train` | Retrains from scratch on CUDA, including hyperparameter selection, the three-seed evaluations and the exact-moment experiments. |
+| `./reproduce.sh` | Redraws the figures and prints the tables from the published measurements. Works offline after setup. |
 
 ## Set up
 
@@ -21,6 +27,29 @@ python -m pip install -r requirements.txt
 ```
 
 The reproduction environment used Python 3.14.5, PyTorch 2.15.0+cu132, torchvision 0.29.2+cu132, NumPy 2.5.4 and Matplotlib 3.11.2.
+
+## Reproduce from trained checkpoints
+
+```bash
+./reproduce.sh --checkpoints
+```
+
+This downloads the 244 MiB archive, installs the weights into `results/checkpoints/`, checks each file's SHA-256, and downloads MNIST into `data/` on the first run. The command recomputes final losses, test accuracies and Muon's layer-input spectra from the weights. For learning curves and moment-estimation errors during training it uses the step-by-step measurements tracked in Git. The generated PDFs are in `results/from_checkpoints/figures/`, the numerical tables in `results/from_checkpoints/tables.txt`, and the per-model comparisons in `results/from_checkpoints/verification.json`. [Download the checkpoint release](https://github.com/BubblyBingBong/cs182-final-report-muon/releases/tag/mnist-checkpoints-v1)
+
+The release contains 102 final models, each saved after update 2,145. We regenerated these weights with the original configurations and seeds. All 102 final validation losses matched the archived GPU measurements exactly. The inventory below counts a model once when multiple figures or tables use it. The manifest lists each file, seed, optimizer settings, validation loss and checksum. [Checkpoint manifest](results/checkpoint_manifest.csv)
+
+| Runs covered | Unique final models |
+|---|---:|
+| Five selected optimizers × three evaluation seeds, including the Muon models for Figure 1 | 15 |
+| Additional damping settings for Newton–Muon, Snowball and Snowflake × three evaluation seeds | 45 |
+| Additional matched and separately tuned Snowflake moment controls × three evaluation seeds | 12 |
+| Seed-0 winners for the main comparison, damping table and Figure 6 | 30 |
+
+To inspect a single downloaded model, run the following from the repository root.
+
+```bash
+python -m analysis.evaluate_checkpoint results/checkpoints/muon/lr=0.02_wd=0.1_seed=1.pt
+```
 
 ## Reproduce from the saved results
 
@@ -47,7 +76,7 @@ python -c "import torch; print(torch.cuda.is_available())"  # should print True
 ./reproduce.sh --train
 ```
 
-The first training run downloads MNIST into `data/`. The command runs the stages below in order, writes new measurements in `results/`, then regenerates the PDFs and prints the tables. The exact-moment controls are the most expensive stage: they propagate all 55,000 training images through the updated preceding layers at every step.
+Use a fresh checkout to rerun every trial. The first training run downloads MNIST into `data/`. The command runs the stages below in order, writes new measurements in `results/`, then regenerates the PDFs and prints the tables. The exact-moment controls are the most expensive stage: they propagate all 55,000 training images through the updated preceding layers at every step.
 
 To reproduce a single experiment, run its command below. Stages 2–5 read winning configurations from `results/sweeps/mnist.json`; a published copy is included, so each can also be run independently. After individual stages, run `./reproduce.sh` to redraw the plots.
 
@@ -60,6 +89,8 @@ To reproduce a single experiment, run its command below. Stages 2–5 read winni
 | 5. Muon's input spectra on 20,000 training examples | `python -m experiments.input_spectrum` | `diagnosis/input_spectrum.json` |
 
 The main and oracle sweeps cache completed runs under `results/sweeps/runs/` and `results/diagnosis/runs/`. Rerun the same command to resume an interrupted sweep. Use a fresh checkout or move those cache directories aside for a new training run after changing the data or optimizer code.
+
+To regenerate just the final checkpoint inventory on CUDA, run `python -m experiments.final_checkpoints` in a checkout with the published measurement JSONs. It trains the selected configurations and skips weights already present under `results/checkpoints/`.
 
 ## Experimental protocol
 

@@ -26,10 +26,12 @@ BATCH, HIDDEN, EVAL_EVERY = 128, 512, 50
 
 
 # ---------------------------------------------------------------- data
-def load(name):
+def load(name, *, device=None):
     """Return (inputs, labels) for the fixed training, validation and official test sets."""
     if name != "mnist":
         raise ValueError(name)
+    if device is None:
+        device = DEV
     train = datasets.MNIST("data", train=True, download=True)
     test = datasets.MNIST("data", train=False, download=True)
 
@@ -42,9 +44,9 @@ def load(name):
     validation_indices = indices[:5000]
     training_indices = indices[5000:]
     return (
-        (images[training_indices].to(DEV), train.targets[training_indices].to(DEV)),
-        (images[validation_indices].to(DEV), train.targets[validation_indices].to(DEV)),
-        (standardized_images(test).to(DEV), test.targets.to(DEV)),
+        (images[training_indices].to(device), train.targets[training_indices].to(device)),
+        (images[validation_indices].to(device), train.targets[validation_indices].to(device)),
+        (standardized_images(test).to(device), test.targets.to(device)),
     )
 
 
