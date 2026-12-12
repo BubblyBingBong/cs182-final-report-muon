@@ -1,0 +1,6 @@
+data
+__pycache__/
+.venv/
+results/sweeps/runs/
+results/diagnosis/runs/
+*.pyc
