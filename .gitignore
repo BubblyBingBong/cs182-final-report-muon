@@ -6,3 +6,4 @@ results/diagnosis/runs/
 *.pyc
 results/checkpoints/
 results/from_checkpoints/
+results/figures/schematics.pdf

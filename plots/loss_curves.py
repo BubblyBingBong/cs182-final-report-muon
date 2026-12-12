@@ -70,4 +70,4 @@ fig.legend(handles, labels, loc="lower center", ncol=5, frameon=False, fontsize=
            handlelength=3, bbox_to_anchor=(0.5, -0.01))
 fig.tight_layout(rect=(0, 0.10, 1, 1), w_pad=1.0)
 os.makedirs("results/figures", exist_ok=True)
-fig.savefig("results/figures/loss_curves.pdf")
+fig.savefig("results/figures/loss_curves.pdf", metadata={"CreationDate": None})

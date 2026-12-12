@@ -49,7 +49,7 @@ def main():
     fig.tight_layout()
     output = Path("results/figures/input_spectrum.pdf")
     output.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(output)
+    fig.savefig(output, metadata={"CreationDate": None})
     plt.close(fig)
 
 

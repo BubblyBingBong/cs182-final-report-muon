@@ -52,8 +52,8 @@ for field, steps, methods, ylabel, filename in outputs:
         fig.tight_layout(rect=(0, .12, 1, 1), pad=.35)
         fig.legend(handles, [f"γ = {v}" for v in labels], loc="lower center",
                    ncol=6, frameon=False, borderaxespad=0)
-        fig.savefig(Path("results/figures") / filename, bbox_inches="tight", pad_inches=.02)
+        fig.savefig(Path("results/figures") / filename, bbox_inches="tight", pad_inches=.02, metadata={"CreationDate": None})
     else:
         fig.legend(handles, labels, title="Damping γ", loc="lower center", ncol=6, frameon=False)
         fig.tight_layout(rect=(0, .19, 1, 1))
-        fig.savefig(Path("results/figures") / filename)
+        fig.savefig(Path("results/figures") / filename, metadata={"CreationDate": None})
